@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCOOP / UNIVERSE — Laiba Mughal</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Anton + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Anton"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Smooth Theme Transition on Hero */
+    #heroShowcase {
+      transition: background 0.75s cubic-bezier(0.22, 1, 0.36, 1), color 0.5s ease;
+    }
+
+    /* Floating Cone & Orbiting Toppings */
+    @keyframes floatCone {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-14px) rotate(1.5deg); }
+    }
+
+    @keyframes orbitFloatA {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(10px, -16px) rotate(14deg); }
+    }
+
+    @keyframes orbitFloatB {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(-12px, 14px) rotate(-16deg); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.88) translateY(18px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .cone-float {
+      animation: floatCone 4.6s ease-in-out infinite;
+    }
+
+    .topping-a {
+      animation: orbitFloatA 5.2s ease-in-out infinite;
+    }
+
+    .topping-b {
+      animation: orbitFloatB 6s ease-in-out infinite;
+    }
+
+    .pop-animate {
+      animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-[#F9F6F2] text-[#1A1315] selection:bg-[#E11D48] selection:text-white">
+
+  <!-- =========================================================
+       1. FULL-BLEED INTERACTIVE 6-FLAVOR HERO UNIVERSE
+       (Matches Scenes 00:00 – 00:05 from Video)
+  ========================================================= -->
+  <section id="heroShowcase" class="relative min-h-screen w-full flex flex-col justify-between overflow-hidden px-5 sm:px-10 lg:px-14 py-6">
+
+    <!-- Top Navigation Bar -->
+    <header class="relative z-30 flex items-center justify-between gap-4">
+      <a href="#heroShowcase" class="flex items-center gap-2 font-extrabold tracking-widest text-xs sm:text-sm uppercase">
+        <span class="inline-block w-3 h-3 rounded-full bg-current"></span>
+        <span>SCOOP / UNIVERSE</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-xs font-semibold tracking-wider uppercase opacity-85">
+        <a href="#flavours-lineup" class="hover:opacity-100 transition">Flavours</a>
+        <a href="#craft-steps" class="hover:opacity-100 transition">Factory</a>
+        <a href="#six-scoops" class="hover:opacity-100 transition">Six Scoops</a>
+        <a href="#subscribe-footer" class="hover:opacity-100 transition">Subscribe</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="openBagDrawer()" class="px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase border border-current/25 backdrop-blur-md hover:scale-105 transition cursor-pointer">
+          Order Bag (<span id="bagCount">0</span>)
+        </button>
+      </div>
+    </header>
+
+    <!-- Giant Background Watermark Typography (e.g., STRAWBERRY CLOUD) -->
+    <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden z-0">
+      <h2 id="watermarkText" class="font-display text-[21vw] sm:text-[18vw] leading-[0.86] text-center uppercase tracking-tight opacity-20 transition-all duration-700 whitespace-pre-line">
+        STRAWBERRY
+        CLOUD
+      </h2>
+    </div>
+
+    <!-- Center 3-Column Interactive Showcase -->
+    <div class="relative z-20 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 items-center gap-8 my-auto py-8">
+
+      <!-- Left Column: Flavor Story, Ingredients & Slide Counter -->
+      <div class="lg:col-span-4 space-y-4 text-left order-2 lg:order-1">
+        <p id="flavorCode" class="text-[11px] font-extrabold tracking-[0.26em] uppercase opacity-75">
+          UNIVERSE 01 / 06
+        </p>
+
+        <h1 id="flavorHeadline" class="font-display text-5xl sm:text-6xl xl:text-7xl uppercase leading-[0.94] tracking-tight">
+          A LITTLE
+          BERRY
+          MAGIC.
+        </h1>
+
+        <p id="flavorDescription" class="text-sm sm:text-base leading-relaxed opacity-85 max-w-sm">
+          Sun-ripened strawberries folded into our cloud-soft sweet cream. Lush, juicy, and impossibly light.
+        </p>
+
+        <!-- Ingredient Pills -->
+        <div id="ingredientPills" class="flex flex-wrap gap-2 pt-1">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Slide Navigation Controls (Prev / Next + 01 / 06 Counter) -->
+        <div class="pt-4 flex items-center gap-4">
+          <button onclick="prevFlavor()" aria-label="Previous flavor" class="w-10 h-10 rounded-full border border-current/30 flex items-center justify-center hover:bg-current/10 transition cursor-pointer font-bold">
+            ←
+          </button>
+          <button onclick="nextFlavor()" aria-label="Next flavor" class="w-10 h-10 rounded-full border border-current/30 flex items-center justify-center hover:bg-current/10 transition cursor-pointer font-bold">
+            →
+          </button>
+          <div class="font-display text-2xl sm:text-3xl tracking-wider">
+            <span id="slideNumber">01</span><span class="text-sm font-sans opacity-60"> / 06</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Column: Real Ice Cream Photography & Floating Stage -->
+      <div class="lg:col-span-4 flex flex-col items-center justify-center relative order-1 lg:order-2 py-4">
+        <div id="coneStage" class="relative w-64 sm:w-80 h-80 sm:h-96 flex items-center justify-center">
+          <!-- Dynamic Real Ice Cream Photo with Circular Frame & Floating Shadow -->
+          <div id="coneArtwork" class="w-full h-full flex items-center justify-center cone-float"></div>
+        </div>
+
+        <button onclick="addCurrentFlavorToBag()" class="mt-3 px-6 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-widest shadow-lg hover:scale-105 active:scale-95 transition cursor-pointer bg-white text-[#1A1315]">
+          + Add Scoop • $4.50
+        </button>
+      </div>
+
+      <!-- Right Column: Quick Flavor Orbit Selector & Spec Card -->
+      <div class="lg:col-span-4 flex flex-col lg:items-end justify-between gap-6 order-3">
+        <!-- Quick Flavor Switcher Pills -->
+        <div class="story-pill-group flex flex-wrap lg:flex-col gap-2">
+          <button onclick="selectFlavor(0)" data-idx="0" class="flavor-tab px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-current/25 text-left transition cursor-pointer">
+            01 • Strawberry Cloud
+          </button>
+          <button onclick="selectFlavor(1)" data-idx="1" class="flavor-tab px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-current/25 text-left transition cursor-pointer">
+            02 • Chocolate Avalanche
+          </button>
+          <button onclick="selectFlavor(2)" data-idx="2" class="flavor-tab px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-current/25 text-left transition cursor-pointer">
+            03 • Pistachio Paradise
+          </button>
+          <button onclick="selectFlavor(3)" data-idx="3" class="flavor-tab px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-current/25 text-left transition cursor-pointer">
+            04 • Mango Sunshine
+          </button>
+          <button onclick="selectFlavor(4)" data-idx="4" class="flavor-tab px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-current/25 text-left transition cursor-pointer">
+            05 • Blueberry Nebula
+          </button>
+          <button onclick="selectFlavor(5)" data-idx="5" class="flavor-tab px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-current/25 text-left transition cursor-pointer">
+            06 • Cookies Blizzard
+          </button>
+        </div>
+
+        <!-- Mini Nutrition / Craft Note -->
+        <div class="rounded-2xl border border-current/20 backdrop-blur-md p-4 max-w-xs text-xs space-y-1 bg-white/10">
+          <p class="font-extrabold uppercase tracking-wider">Small-Batch Churned</p>
+          <p class="opacity-80 leading-relaxed" id="craftNote">
+            Zero artificial dyes. Whipped with organic pasture-raised cream and hand-rolled waffle cones.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Progress Dots -->
+    <div class="relative z-20 flex items-center justify-between text-[11px] font-bold uppercase tracking-widest opacity-75">
+      <span>Scroll to explore the factory</span>
+      <div class="flex items-center gap-2" id="heroDots"></div>
+      <span>Designed by Laiba Mughal</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. STEP-BY-STEP STORYTELLING SECTION
+       (Matches Scenes 00:07 – 00:09: FRESH INGREDIENTS / SCOOPED BY HAND / READY TO FLOAT)
+  ========================================================= -->
+  <section id="craft-steps" class="py-20 sm:py-28 px-5 sm:px-10 max-w-7xl mx-auto space-y-24">
+
+    <!-- Step 01 -->
+    <div class="reveal rounded-3xl bg-[#F8C4CE] text-[#5C1224] p-8 sm:p-14 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 shadow-xl overflow-hidden relative">
+      <div class="lg:col-span-7 space-y-3 z-10">
+        <span class="text-xs font-extrabold uppercase tracking-[0.28em] opacity-75">STEP 01</span>
+        <h2 class="font-display text-5xl sm:text-7xl uppercase leading-none text-[#A61C3C]">
+          FRESH STRAWBERRIES
+        </h2>
+        <p class="text-sm sm:text-base font-medium max-w-md opacity-85">
+          Falling in slow motion straight into the churner — peak-harvest fruit, roasted nuts, and single-origin cocoa.
+        </p>
+      </div>
+      <div class="lg:col-span-5 flex justify-center gap-4 z-10">
+        <!-- Real Fresh Strawberries Photo -->
+        <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-full overflow-hidden shadow-2xl border-4 border-white/60 topping-a bg-white">
+          <img
+            src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=800&q=85"
+            onerror="this.onerror=null;this.src='https://placehold.co/600x600/F8C4CE/5C1224?text=Fresh+Strawberries';"
+            alt="Fresh ripe strawberries"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 02: Six Pedestals ("SCOOPED BY HAND") -->
+    <div class="reveal rounded-3xl bg-[#ECE8E3] text-[#1F1A1C] p-8 sm:p-14 shadow-lg">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5 items-end pt-6 pb-10">
+        <!-- 6 Real Ice Cream Scoops on Minimal Pedestals -->
+        <div class="flex flex-col items-center">
+          <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=400&q=80" onerror="this.onerror=null;this.src='https://placehold.co/300x300/FF8FA3/591122?text=Berry';" alt="Strawberry scoop" class="w-20 h-20 rounded-full object-cover shadow-md border-2 border-white" />
+          <div class="w-24 h-3 rounded-full bg-white shadow mt-1"></div>
+          <span class="mt-2 text-[11px] font-bold uppercase tracking-wider opacity-70">Berry</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=400&q=80" onerror="this.onerror=null;this.src='https://placehold.co/300x300/3B1D10/FDE8D7?text=Cocoa';" alt="Chocolate scoop" class="w-20 h-20 rounded-full object-cover shadow-md border-2 border-white" />
+          <div class="w-24 h-3 rounded-full bg-white shadow mt-1"></div>
+          <span class="mt-2 text-[11px] font-bold uppercase tracking-wider opacity-70">Cocoa</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <img src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=400&q=80" onerror="this.onerror=null;this.src='https://placehold.co/300x300/B7D36B/25360B?text=Pistachio';" alt="Pistachio scoop" class="w-20 h-20 rounded-full object-cover shadow-md border-2 border-white" />
+          <div class="w-24 h-3 rounded-full bg-white shadow mt-1"></div>
+          <span class="mt-2 text-[11px] font-bold uppercase tracking-wider opacity-70">Pistachio</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <img src="https://images.unsplash.com/photo-1505394033641-40c6ad1178d7?auto=format&fit=crop&w=400&q=80" onerror="this.onerror=null;this.src='https://placehold.co/300x300/FACC15/4A1D05?text=Mango';" alt="Mango scoop" class="w-20 h-20 rounded-full object-cover shadow-md border-2 border-white" />
+          <div class="w-24 h-3 rounded-full bg-white shadow mt-1"></div>
+          <span class="mt-2 text-[11px] font-bold uppercase tracking-wider opacity-70">Mango</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <img src="https://images.unsplash.com/photo-1534706936160-d5ee67737249?auto=format&fit=crop&w=400&q=80" onerror="this.onerror=null;this.src='https://placehold.co/300x300/7C3AED/F5F3FF?text=Blueberry';" alt="Blueberry scoop" class="w-20 h-20 rounded-full object-cover shadow-md border-2 border-white" />
+          <div class="w-24 h-3 rounded-full bg-white shadow mt-1"></div>
+          <span class="mt-2 text-[11px] font-bold uppercase tracking-wider opacity-70">Blueberry</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=400&q=80" onerror="this.onerror=null;this.src='https://placehold.co/300x300/E5DDD3/231C18?text=Cookies';" alt="Cookies scoop" class="w-20 h-20 rounded-full object-cover shadow-md border-2 border-white" />
+          <div class="w-24 h-3 rounded-full bg-white shadow mt-1"></div>
+          <span class="mt-2 text-[11px] font-bold uppercase tracking-wider opacity-70">Cookies</span>
+        </div>
+      </div>
+
+      <div class="border-t border-black/10 pt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-[0.28em] text-[#C81E45]">STEP 02</span>
+          <h3 class="font-display text-4xl sm:text-6xl uppercase leading-none mt-1">
+            SCOOPED BY HAND
+          </h3>
+        </div>
+        <p class="text-sm opacity-75 max-w-sm">
+          Six orbs. Six universes. One perfect temperature curve before meeting crisp golden waffle cones.
+        </p>
+      </div>
+    </div>
+
+    <!-- Step 03: Ready To Float Banner -->
+    <div class="reveal rounded-3xl bg-[#F3ECE6] text-[#1A1315] p-8 sm:p-14 text-center space-y-3 border border-black/5">
+      <span class="text-xs font-extrabold uppercase tracking-[0.28em] text-[#D92648]">STEP 03</span>
+      <h3 class="font-display text-5xl sm:text-7xl uppercase leading-none">
+        READY TO FLOAT.
+      </h3>
+      <p class="text-sm sm:text-base opacity-75 max-w-lg mx-auto">
+        Six signature universes — pick your cone below or click any flavor to launch it in the hero stage.
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. SIX SCOOPS. SIX FLAVOURS. LINEUP
+       (Matches Scene 00:11 from Video)
+  ========================================================= -->
+  <section id="six-scoops" class="py-16 sm:py-24 px-5 sm:px-10 bg-white">
+    <div class="max-w-7xl mx-auto reveal">
+      <div class="text-center mb-12">
+        <p class="text-xs font-extrabold uppercase tracking-[0.3em] text-[#E11D48]">THE COMPLETE UNIVERSE</p>
+        <h2 class="font-display text-5xl sm:text-7xl md:text-8xl uppercase leading-none text-[#D91E48] mt-1">
+          SIX SCOOPS. SIX FLAVOURS.
+        </h2>
+      </div>
+
+      <div id="lineupGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. STAY COOL. STAY SWEET. FOOTER & NEWSLETTER
+       (Matches Scene 00:12 from Video)
+  ========================================================= -->
+  <footer id="subscribe-footer" class="bg-[#F9DDE2] text-[#4A0E1C] pt-16 pb-12 px-5 sm:px-10 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      <p class="text-xs font-extrabold uppercase tracking-[0.28em] text-[#C81E45]">
+        STAY COOL. STAY SWEET.
+      </p>
+      <h2 class="font-display text-[15vw] sm:text-[11vw] leading-[0.88] uppercase text-[#D91E48] mt-2">
+        SCOOP
+        UNIVERSE
+      </h2>
+
+      <div class="mt-10 pt-8 border-t border-[#4A0E1C]/15 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Newsletter Input -->
+        <div class="lg:col-span-5 space-y-2">
+          <p class="text-xs font-extrabold uppercase tracking-wider">Get the next universe first.</p>
+          <form onsubmit="handleSubscribe(event)" class="flex items-center gap-2 max-w-md">
+            <input id="subEmail" type="email" required placeholder="you@universe.com" class="flex-1 px-4 py-2.5 rounded-full bg-white text-[#1A1315] text-xs font-medium outline-none border border-[#D91E48]/25 focus:border-[#D91E48]" />
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-[#D91E48] text-white text-xs font-extrabold uppercase tracking-wider hover:brightness-110 transition cursor-pointer">
+              Subscribe
+            </button>
+          </form>
+        </div>
+
+        <!-- Links -->
+        <div class="lg:col-span-4 flex flex-wrap gap-6 text-xs font-bold uppercase tracking-wider">
+          <a href="#heroShowcase" class="hover:text-[#D91E48]">Flavours</a>
+          <a href="#craft-steps" class="hover:text-[#D91E48]">Factory</a>
+          <a href="#six-scoops" class="hover:text-[#D91E48]">Six Scoops</a>
+        </div>
+
+        <!-- Creator Credit -->
+        <div class="lg:col-span-3 lg:text-right text-xs font-semibold opacity-80">
+          <p>© 2026 SCOOP / UNIVERSE</p>
+          <p class="font-bold text-[#9F1239] mt-0.5">Crafted by Laiba Mughal</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Order Bag Drawer -->
+  <div id="bagDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeBagDrawer()" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white text-[#1A1315] p-6 flex flex-col justify-between shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b">
+          <h3 class="font-display text-3xl uppercase text-[#D91E48]">Your Scoop Bag</h3>
+          <button onclick="closeBagDrawer()" class="w-9 h-9 rounded-full bg-neutral-100 font-bold cursor-pointer">✕</button>
+        </div>
+        <div id="bagItems" class="mt-4 space-y-3 max-h-[60vh] overflow-y-auto">
+          <p class="text-sm text-neutral-500">Your bag is empty. Add a scoop from any universe!</p>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t space-y-3">
+        <div class="flex items-center justify-between font-extrabold text-sm">
+          <span>Total</span>
+          <span id="bagTotal">$0.00</span>
+        </div>
+        <button onclick="checkoutBag()" class="w-full py-3 rounded-full bg-[#D91E48] text-white font-extrabold text-xs uppercase tracking-widest hover:brightness-110 transition cursor-pointer">
+          Place Scoop Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="rounded-full bg-[#1A1315] text-white px-5 py-2.5 text-xs font-bold tracking-wider shadow-xl">
+      <span id="toastMsg">Added to bag</span>
+    </div>
+  </div>
+
+  <script>
+    // All 6 Ice Cream Universes with Real Photography
+    const flavors = [
+      {
+        id: '01',
+        name: 'Strawberry Cloud',
+        watermark: 'STRAWBERRY\nCLOUD',
+        headline: 'A LITTLE\nBERRY\nMAGIC.',
+        description: 'Sun-ripened strawberries folded into our cloud-soft sweet cream. Lush, juicy, and impossibly light.',
+        pills: ['Fresh strawberries', 'Sweet cream', 'Berry ripple'],
+        bg: 'radial-gradient(circle at 52% 45%, #FFDCE3 0%, #F7A8B8 55%, #EB7F96 100%)',
+        textColor: '#591122',
+        image: 'https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=900&q=85',
+        fallbackBg: 'FFDCE3/591122',
+        note: 'Organic strawberry puree swirled into cold-churned sweet cream.'
+      },
+      {
+        id: '02',
+        name: 'Chocolate Avalanche',
+        watermark: 'CHOCOLATE\nAVALANCHE',
+        headline: 'MELT INTO\nHAPPINESS.',
+        description: 'Dark mocha churned deep, tucked under a landslide of broken squares and glossy fudge.',
+        pills: ['Dark cocoa', 'Fudge ribbon', 'Chocolate shavings'],
+        bg: 'radial-gradient(circle at 52% 45%, #593322 0%, #2D170E 60%, #170B06 100%)',
+        textColor: '#FDE8D7',
+        image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85',
+        fallbackBg: '2D170E/FDE8D7',
+        note: '70% single-origin cocoa blended with velvet espresso fudge.'
+      },
+      {
+        id: '03',
+        name: 'Pistachio Paradise',
+        watermark: 'PISTACHIO\nPARADISE',
+        headline: 'GO NUTS\nFOR\nHAPPINESS.',
+        description: 'Roasted pistachios ground into green velvet. Crowned with crunchy cracked kernels.',
+        pills: ['Roasted pistachios', 'Crushed kernels', 'Sweet cream'],
+        bg: 'radial-gradient(circle at 52% 45%, #E3F1B8 0%, #B7D36B 58%, #8FB23E 100%)',
+        textColor: '#25360B',
+        image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=900&q=85',
+        fallbackBg: 'B7D36B/25360B',
+        note: 'Slow-roasted Bronte-style pistachios stone-ground into cream.'
+      },
+      {
+        id: '04',
+        name: 'Mango Sunshine',
+        watermark: 'MANGO\nSUNSHINE',
+        headline: 'A SCOOP OF\nSUNSHINE.',
+        description: 'Golden mango puree, sun-drenched and juicy, swirled into the brightest scoop in the universe.',
+        pills: ['Alphonso mango', 'Tropical nectar', 'Citrus zest'],
+        bg: 'radial-gradient(circle at 52% 45%, #FEF08A 0%, #FACC15 55%, #EA580C 100%)',
+        textColor: '#4A1D05',
+        image: 'https://images.unsplash.com/photo-1505394033641-40c6ad1178d7?auto=format&fit=crop&w=900&q=85',
+        fallbackBg: 'FACC15/4A1D05',
+        note: 'Sun-ripened Alphonso mango nectar churned to silky perfection.'
+      },
+      {
+        id: '05',
+        name: 'Blueberry Nebula',
+        watermark: 'BLUEBERRY\nNEBULA',
+        headline: 'OUT OF THIS\nWORLD.',
+        description: 'Wild blueberries orbiting a swirl of violet cream. A scoop from somewhere far, far away.',
+        pills: ['Wild blueberries', 'Violet cream', 'Berry juice'],
+        bg: 'radial-gradient(circle at 52% 45%, #DDD6FE 0%, #7C3AED 55%, #3B0764 100%)',
+        textColor: '#F5F3FF',
+        image: 'https://images.unsplash.com/photo-1534706936160-d5ee67737249?auto=format&fit=crop&w=900&q=85',
+        fallbackBg: '7C3AED/F5F3FF',
+        note: 'Wild mountain blueberries folded into lavender-kissed sweet cream.'
+      },
+      {
+        id: '06',
+        name: 'Cookies Blizzard',
+        watermark: 'COOKIES\nBLIZZARD',
+        headline: 'CRUNCH\nINTO\nHAPPINESS.',
+        description: 'Vanilla cream cold-folded with dark chocolate sandwich cookies. Crunchy, creamy, chaotic.',
+        pills: ['Vanilla cream', 'Cocoa cookies', 'Crumb storm'],
+        bg: 'radial-gradient(circle at 52% 45%, #FAF7F2 0%, #E5DDD3 60%, #CFC4B6 100%)',
+        textColor: '#231C18',
+        image: 'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=900&q=85',
+        fallbackBg: 'E5DDD3/231C18',
+        note: 'Madagascar vanilla bean cream packed with crunchy cocoa cookie chunks.'
+      }
+    ];
+
+    let currentIdx = 0;
+    let autoPlayTimer = null;
+    const bag = [];
+
+    function createConePhoto(f, sizeClass = 'w-64 h-72 sm:w-72 sm:h-80') {
+      const encodedName = encodeURIComponent(f.name);
+      return `
+        <div class="${sizeClass} rounded-[2.25rem] overflow-hidden shadow-[0_28px_45px_rgba(0,0,0,0.28)] border-4 border-white/45 pop-animate bg-white/20">
+          <img
+            src="${f.image}"
+            onerror="this.onerror=null;this.src='https://placehold.co/700x800/${f.fallbackBg}?text=${encodedName}';"
+            alt="${f.name} ice cream"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      `;
+    }
+
+    function renderHero(idx) {
+      currentIdx = (idx + flavors.length) % flavors.length;
+      const f = flavors[currentIdx];
+
+      const hero = document.getElementById('heroShowcase');
+      hero.style.background = f.bg;
+      hero.style.color = f.textColor;
+
+      document.getElementById('watermarkText').textContent = f.watermark;
+      document.getElementById('flavorCode').textContent = `UNIVERSE ${f.id} / 06`;
+      document.getElementById('flavorHeadline').innerText = f.headline;
+      document.getElementById('flavorDescription').textContent = f.description;
+      document.getElementById('slideNumber').textContent = f.id;
+      document.getElementById('craftNote').textContent = f.note;
+
+      // Pills
+      document.getElementById('ingredientPills').innerHTML = f.pills
+        .map(p => `<span class="px-3 py-1 rounded-full text-[11px] font-bold border border-current/25 bg-white/15 backdrop-blur-xs">${p}</span>`)
+        .join('');
+
+      // Real Ice Cream Photo
+      document.getElementById('coneArtwork').innerHTML = createConePhoto(f);
+
+      // Update active tab styling
+      document.querySelectorAll('.flavor-tab').forEach((btn, i) => {
+        if (i === currentIdx) {
+          btn.style.backgroundColor = f.textColor;
+          btn.style.color = '#FFFFFF';
+        } else {
+          btn.style.backgroundColor = 'transparent';
+          btn.style.color = 'inherit';
+        }
+      });
+
+      // Update bottom dots
+      document.getElementById('heroDots').innerHTML = flavors
+        .map((_, i) => `<button onclick="selectFlavor(${i})" aria-label="Slide ${i + 1}" class="h-2 rounded-full transition-all cursor-pointer ${i === currentIdx ? 'w-6 bg-current' : 'w-2 bg-current/35'}"></button>`)
+        .join('');
+    }
+
+    function selectFlavor(idx) {
+      renderHero(idx);
+      resetAutoPlay();
+    }
+
+    function nextFlavor() {
+      renderHero(currentIdx + 1);
+      resetAutoPlay();
+    }
+
+    function prevFlavor() {
+      renderHero(currentIdx - 1);
+      resetAutoPlay();
+    }
+
+    function resetAutoPlay() {
+      clearInterval(autoPlayTimer);
+      autoPlayTimer = setInterval(() => {
+        renderHero(currentIdx + 1);
+      }, 5200);
+    }
+
+    // Render 6-Cone Lineup Grid
+    function renderLineupGrid() {
+      const grid = document.getElementById('lineupGrid');
+      grid.innerHTML = flavors.map((f, idx) => `
+        <div class="rounded-3xl p-5 flex flex-col items-center text-center justify-between transition-all duration-300 hover:-translate-y-2 shadow-sm border border-black/5" style="background: ${f.bg}; color: ${f.textColor};">
+          <span class="text-[10px] font-extrabold uppercase tracking-widest opacity-75">${f.id} / 06</span>
+          <div class="my-3 flex items-center justify-center">
+            ${createConePhoto(f, 'w-36 h-40')}
+          </div>
+          <div>
+            <h3 class="font-display text-2xl uppercase tracking-tight leading-none">${f.name}</h3>
+            <div class="mt-3 flex items-center justify-center gap-2">
+              <button onclick="previewInHero(${idx})" class="px-3 py-1.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border border-current/30 hover:bg-white/20 transition cursor-pointer">
+                Preview
+              </button>
+              <button onclick="addFlavorByIndex(${idx})" class="px-3 py-1.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-white text-[#1A1315] hover:scale-105 transition cursor-pointer">
+                + Add
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function previewInHero(idx) {
+      selectFlavor(idx);
+      document.getElementById('heroShowcase').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Order Bag Logic
+    function addCurrentFlavorToBag() {
+      addFlavorByIndex(currentIdx);
+    }
+
+    function addFlavorByIndex(idx) {
+      const f = flavors[idx];
+      bag.push({ name: f.name, price: 4.5 });
+      updateBagUI();
+      showToast(`Added ${f.name} scoop to bag!`);
+    }
+
+    function updateBagUI() {
+      document.getElementById('bagCount').textContent = bag.length;
+      const itemsEl = document.getElementById('bagItems');
+      if (bag.length === 0) {
+        itemsEl.innerHTML = '<p class="text-sm text-neutral-500">Your bag is empty. Add a scoop from any universe!</p>';
+      } else {
+        itemsEl.innerHTML = bag.map((item, i) => `
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-neutral-100 text-xs font-bold">
+            <span>${item.name} Cone</span>
+            <div class="flex items-center gap-3">
+              <span>$${item.price.toFixed(2)}</span>
+              <button onclick="removeBagItem(${i})" class="text-rose-600 cursor-pointer">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      const total = bag.reduce((sum, item) => sum + item.price, 0);
+      document.getElementById('bagTotal').textContent = `$${total.toFixed(2)}`;
+    }
+
+    function removeBagItem(i) {
+      bag.splice(i, 1);
+      updateBagUI();
+    }
+
+    function openBagDrawer() {
+      document.getElementById('bagDrawer').classList.remove('hidden');
+    }
+
+    function closeBagDrawer() {
+      document.getElementById('bagDrawer').classList.add('hidden');
+    }
+
+    function checkoutBag() {
+      if (bag.length === 0) {
+        showToast('Add at least one scoop first!');
+        return;
+      }
+      bag.length = 0;
+      updateBagUI();
+      closeBagDrawer();
+      showToast('Order placed! Fresh cones are on the way.');
+    }
+
+    function handleSubscribe(e) {
+      e.preventDefault();
+      document.getElementById('subEmail').value = '';
+      showToast('Welcome to SCOOP / UNIVERSE!');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('translate-y-16', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-16', 'opacity-0');
+      }, 2400);
+    }
+
+    // Touch Swipe Support on Hero
+    let touchStartX = 0;
+    const heroEl = document.getElementById('heroShowcase');
+    heroEl.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    heroEl.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        if (diff < 0) nextFlavor();
+        else prevFlavor();
+      }
+    }, { passive: true });
+
+    // Scroll Reveal Observer
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // Init
+    renderHero(0);
+    renderLineupGrid();
+    resetAutoPlay();
+  </script>
+</body>
+</html>
